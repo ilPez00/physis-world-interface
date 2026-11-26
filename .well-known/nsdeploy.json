@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "physis_world",
+      "front_man": "physis_assistant",
+      "aliases": [
+        "physis_world",
+        "physis_assistant"
+      ],
+      "url": "physis_world"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

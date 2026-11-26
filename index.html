@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Physis World Interface — Structural Discovery Agent</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Physis World Interface</h1>
+    <p>Observe structure, discover invariants, and validate modifications in a scanned repository graph.</p>
+  </header>
+
+  <nav>
+    <a href="#graph">Graph</a>
+    <a href="#assistant">Assistant</a>
+    <a href="#about">About</a>
+  </nav>
+
+  <section id="graph">
+    <h2>Repository Graph</h2>
+    <p id="graph-status">Loading graph data…</p>
+    <div id="graph-view" class="graph-view">
+      <table id="graph-table">
+        <thead>
+          <tr>
+            <th>File</th>
+            <th>Coherence</th>
+            <th>Label</th>
+          </tr>
+        </thead>
+        <tbody id="graph-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="assistant">
+    <div id="assistant-status">Assistant not loaded.</div>
+    <div id="agent-app"></div>
+  </section>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>
+      This is an <strong>open agentic website</strong> built for the Open Agentic Web Challenge.
+      It publishes a <a href="agent-manifest.json">agent manifest</a> and a
+      <a href="physis_world.network.json">resolved agent network</a>, and runs the agent network in the
+      visitor's browser through the <code>runtime/</code> browser engine.
+    </p>
+    <p>
+      The assistant uses three Physis site actions:
+      <ul>
+        <li><code>website_get_graph_state</code> — read the scanned graph (nodes, edges, coherence scores).</li>
+        <li><code>website_discover_invariants</code> — find cycles, missing links, and structural constraints.</li>
+        <li><code>website_validate_modification</code> — check whether a proposed change preserves invariants.</li>
+      </ul>
+    </p>
+    <p>
+      Bring your own LLM key in <strong>AI model settings</strong>. The site does not pay for model calls;
+      the visitor supplies their own router and credential.
+    </p>
+  </section>
+
+  <script type="module" src="site.js"></script>
+</body>
+</html>

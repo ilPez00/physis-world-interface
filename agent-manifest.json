@@ -1,0 +1,73 @@
+{
+  "brand": "Physis World Interface",
+  "networks": [
+    {
+      "name": "physis_world",
+      "front_man": "physis_assistant",
+      "hocon": "./physis_world.network.json",
+      "description": "Observe structure, discover invariants, and validate modifications in a scanned repository graph.",
+      "tags": ["agentified-website", "physis", "structural-discovery"],
+      "sample_queries": [
+        "Show me the structure of this repository.",
+        "Which files have the most dependencies?",
+        "Find cycles or missing links in the graph.",
+        "If I modify temporal.rs, what else is affected?",
+        "Validate that renaming a function preserves all callers."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Page-local actions only; no peer sites."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "physis_world",
+    "front_man": "physis_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1e3a5f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "physis_world",
+        "front_man": "physis_assistant",
+        "aliases": ["physis_world", "physis_assistant"],
+        "url": "physis_world"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_graph_state",
+      "discover_invariants",
+      "validate_modification"
+    ]
+  }
+}

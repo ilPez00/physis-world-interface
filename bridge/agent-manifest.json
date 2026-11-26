@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "physis_world"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}
