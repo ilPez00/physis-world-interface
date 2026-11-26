@@ -15,7 +15,7 @@ class SiteActions {
     return {
       name: "get_graph_state",
       description:
-        "Read the physis-next observed repository graph: all entities (files, structs, functions, modules) with coherence scores, and all relations (IMPORTS, CALLS, MAY_CALL, DEFINES) between them. Call this before answering any structural question about the repository.",
+        "Read the physis-next observed repository graph: all entities (files, structs, functions, modules) with their relation counts, and all relations (IMPORTS, CALLS, MAY_CALL, DEFINES) between them. Call this before answering any structural question about the repository.",
       effect: "read",
       inputSchema: {
         type: "object",
@@ -34,7 +34,7 @@ class SiteActions {
     return {
       name: "discover_invariants",
       description:
-        "Analyze the physis-next graph for structural invariants: orphan entities with no relationships, bidirectional relations (potential cycles), low-coherence files (potential structural weakness), and unresolved references to symbols outside the scanned graph. Returns findings with severity levels.",
+        "Analyze the physis-next graph for structural invariants: entities with no relations, pairs that reference each other in both directions, and the entities with the most relations. Returns findings with severity levels.",
       effect: "read",
       inputSchema: {
         type: "object",

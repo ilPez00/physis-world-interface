@@ -1,11 +1,10 @@
-// Physis World Interface — page object and actions.
-// Graph data from physis-next `observe` (observations.jsonl).
-// No physis-next source was modified; this is a static export of observation data.
+// Physis World Interface — page object and Physis operations.
+// All data comes from a physis-next observation log exported to graph-data.js.
 
 import { GRAPH_NODES, GRAPH_EDGES, catalogIds } from "./graph-data.js";
 
 export class App {
-  static page = new PhysisPage();
+  static page;
   static catalogIds() {
     return catalogIds();
   }
@@ -16,6 +15,10 @@ class PhysisPage {
     this.nodes = [...GRAPH_NODES];
     this.edges = [...GRAPH_EDGES];
     this.version = 1;
+  }
+
+  catalogIds() {
+    return catalogIds();
   }
 
   getState() {
@@ -33,71 +36,50 @@ class PhysisPage {
   discoverInvariants() {
     const findings = [];
 
-    // Orphan nodes: no incoming or outgoing relations
-    const connectedIds = new Set();
-    for (const e of this.edges) {
-      connectedIds.add(e.from);
-      connectedIds.add(e.to);
+    // Entities with no relations at all.
+    const connected = new Set();
+    for (const edge of this.edges) {
+      connected.add(edge.from);
+      connected.add(edge.to);
     }
-    const orphans = this.nodes.filter((n) => !connectedIds.has(n.id));
-    if (orphans.length > 0) {
+    const orphans = this.nodes.filter((n) => !connected.has(n.id));
+    if (orphans.length) {
       findings.push({
         type: "orphan_entities",
         severity: "info",
-        description: `${orphans.length} entity(s) have no structural relationships:`,
-        nodes: orphans.map((n) => n.label),
+        description: `${orphans.length} entity(s) have no relations in the observed graph:`,
+        nodes: orphans.slice(0, 20).map((n) => n.label),
+        omitted: Math.max(0, orphans.length - 20),
       });
     }
 
-    // Potential cycles: A->B and B->A
-    const edgeSet = new Set();
-    for (const e of this.edges) {
-      edgeSet.add(`${e.from}:${e.to}`);
-    }
-    const cycles = [];
-    for (const e of this.edges) {
-      if (edgeSet.has(`${e.to}:${e.from}`) && e.from < e.to) {
-        const a = this.nodes.find((n) => n.id === e.from);
-        const b = this.nodes.find((n) => n.id === e.to);
-        cycles.push({ from: a?.label || e.from, to: b?.label || e.to, kind: e.kind });
+    // A pair that points at each other.
+    const pairs = new Set(this.edges.map((e) => `${e.from}\u0000${e.to}`));
+    const mutual = [];
+    for (const edge of this.edges) {
+      if (edge.from < edge.to && pairs.has(`${edge.to}\u0000${edge.from}`)) {
+        const a = this.nodes.find((n) => n.id === edge.from);
+        const b = this.nodes.find((n) => n.id === edge.to);
+        mutual.push({ from: a ? a.label : edge.from, to: b ? b.label : edge.to });
       }
     }
-    if (cycles.length > 0) {
+    if (mutual.length) {
       findings.push({
-        type: "bidirectional_relations",
+        type: "mutual_relations",
         severity: "info",
-        description: `${cycles.length} bidirectional relation(s) detected:`,
-        cycles,
+        description: `${mutual.length} pair(s) reference each other in both directions:`,
+        pairs: mutual,
       });
     }
 
-    // Low coherence nodes (potential structural weakness)
-    const weakNodes = this.nodes.filter((n) => n.coherence < 0.95 && n.kind === "file");
-    if (weakNodes.length > 0) {
-      findings.push({
-        type: "low_coherence",
-        severity: "warning",
-        description: `${weakNodes.length} file(s) below 0.95 coherence:`,
-        nodes: weakNodes.map((n) => `${n.label} (${n.coherence.toFixed(2)})`),
-      });
-    }
-
-    // Unresolved symbols: relations to symbols not defined in this graph
-    const definedIds = new Set(this.nodes.map((n) => n.id));
-    const unresolved = [];
-    for (const e of this.edges) {
-      if (!definedIds.has(e.to) && e.kind !== "IMPORTS") {
-        unresolved.push({ from: e.from, to: e.to, kind: e.kind });
-      }
-    }
-    if (unresolved.length > 0) {
-      findings.push({
-        type: "unresolved_references",
-        severity: "info",
-        description: `${unresolved.length} relation(s) point to symbols outside the scanned graph:`,
-        refs: unresolved.map((r) => `${r.from} --${r.kind}--> ${r.to}`),
-      });
-    }
+    // Most connected entities — a structural hub, not a ranking.
+    const top = [...this.nodes].sort((a, b) => b.degree - a.degree).slice(0, 5);
+    findings.push({
+      type: "structural_hubs",
+      severity: "info",
+      description: "The five entities with the most relations:",
+      nodes: top.map((n) => `${n.label} (${n.degree} relations)`),
+    });
 
     return {
       ok: true,
@@ -109,47 +91,45 @@ class PhysisPage {
   }
 
   validateModification(args) {
-    const targetId = this.nodes.find((n) => n.label === args.target_file)?.id;
-    if (!targetId) {
-      return { ok: false, reason: `File not found in graph: ${args.target_file}` };
+    const target = this.nodes.find((n) => n.label === args.target_file);
+    if (!target) {
+      return {
+        ok: false,
+        reason: `Not in the observed graph: ${args.target_file}. Read the graph first with website_get_graph_state and use an entity label from it.`,
+      };
     }
 
-    const target = this.nodes.find((n) => n.id === targetId);
-    const affected = this.edges.filter((e) => e.from === targetId || e.to === targetId);
-
-    const directlyConnected = affected.map((e) => {
-      const otherId = e.from === targetId ? e.to : e.from;
-      const node = this.nodes.find((n) => n.id === otherId);
-      return { file: node?.label || otherId, kind: e.kind };
+    const touching = this.edges.filter((e) => e.from === target.id || e.to === target.id);
+    const neighbours = touching.map((edge) => {
+      const otherId = edge.from === target.id ? edge.to : edge.from;
+      const other = this.nodes.find((n) => n.id === otherId);
+      return { entity: other ? other.label : otherId, relation: edge.kind };
     });
 
     const warnings = [];
-    if (directlyConnected.length === 0) {
-      warnings.push("No structural relationships found — modification is isolated.");
+    if (neighbours.length === 0) {
+      warnings.push("No relations touch this entity, so the change is structurally isolated.");
     } else {
-      warnings.push(`${directlyConnected.length} directly connected entity(s) may be affected.`);
+      warnings.push(`${neighbours.length} relation(s) touch this entity and may be affected.`);
     }
-
-    if (target && target.coherence >= 0.95) {
-      warnings.push("Target entity has high coherence — changes may have broad impact.");
-    }
-
-    // Check if modification type is delete on a node with dependents
-    if (args.modification_type === "delete" && directlyConnected.length > 0) {
-      warnings.push("Deleting this entity will break its relationships. Consider refactor instead.");
+    if (args.modification_type === "delete" && neighbours.length > 0) {
+      warnings.push("Deleting this entity removes the relations listed above. Consider refactoring instead.");
     }
 
     return {
       ok: true,
-      target: target?.label || args.target_file,
-      coherence_score: target?.coherence || 0,
-      kind: target?.kind || "unknown",
-      directlyConnected,
+      target: target.label,
+      kind: target.kind,
+      relations: target.degree,
+      directlyConnected: neighbours,
       warnings,
       recommendation:
-        directlyConnected.length > 0
-          ? "Re-observe and re-verify after modification to confirm invariants still hold."
-          : "Modification appears structurally isolated.",
+        neighbours.length > 0
+          ? "Re-run physis-next observe after the change and compare the graph to confirm the relations still hold."
+          : "Nothing structural depends on this entity in the observed graph.",
     };
   }
 }
+
+// Construct after both classes are declared, so the page object exists at import time.
+App.page = new PhysisPage();

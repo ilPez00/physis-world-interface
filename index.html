@@ -21,23 +21,47 @@
   <section id="graph">
     <h2>Repository Graph</h2>
     <p id="graph-status">Loading graph data…</p>
+    <p id="graph-summary"></p>
     <div id="graph-view" class="graph-view">
       <table id="graph-table">
         <thead>
           <tr>
-            <th>File</th>
-            <th>Coherence</th>
-            <th>Label</th>
+            <th>Entity</th>
+            <th>Kind</th>
+            <th>Relations</th>
           </tr>
         </thead>
         <tbody id="graph-rows"></tbody>
       </table>
     </div>
+    <h3>Relations</h3>
+    <div id="edge-view" class="graph-view">
+      <table id="edge-table">
+        <thead>
+          <tr>
+            <th>From</th>
+            <th>Relation</th>
+            <th>To</th>
+          </tr>
+        </thead>
+        <tbody id="edge-rows"></tbody>
+      </table>
+    </div>
   </section>
 
-  <section id="assistant">
-    <div id="assistant-status">Assistant not loaded.</div>
-    <div id="agent-app"></div>
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask the Physis assistant</h2>
+    <p>It reads the observed graph, finds structural invariants, and checks a proposed change before you make it.</p>
+    <p class="assistant-note">Your messages and the graph data this page exposes go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the graph above directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
   </section>
 
   <section id="about">
@@ -62,6 +86,7 @@
     </p>
   </section>
 
+  <script type="module" src="render.js"></script>
   <script type="module" src="site.js"></script>
 </body>
 </html>

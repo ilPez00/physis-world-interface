@@ -12,8 +12,8 @@ AI agents working on codebases rebuild their structural understanding from scrat
 
 A public agentic website that publishes a physis-next observation graph as an agent network and runs it in the visitor's browser:
 
-1. **Observe structure** — the assistant reads the scanned graph: 107 entities (files, structs, functions, modules) and 296 relations (IMPORTS, CALLS, MAY_CALL, DEFINES) with coherence scores.
-2. **Discover invariants** — the assistant finds orphan entities, bidirectional relations (potential cycles), low-coherence files, and unresolved references.
+1. **Observe structure** — the assistant reads the observed graph: 107 entities (11 files, 92 symbols, 4 doc sections) and 67 relations (IMPORTS, CALLS, MAY_CALL, DEFINES) that resolve between them.
+2. **Discover invariants** — the assistant finds entities with no relations, pairs that reference each other in both directions, and the most-connected entities.
 3. **Validate modifications** — before any change, the assistant checks which entities are directly connected, warns about impact, and recommends re-observation after modification.
 
 ## How it works
@@ -44,4 +44,4 @@ All MVP interoperability checks are met:
 - Live site: (GitHub Pages URL to be added)
 - Repository: (GitHub URL to be added)
 - Video: (YouTube URL to be added)
-- Screenshots: `screenshots/01-home.png`–`04-about.png`
+- Screenshots: `screenshots/01-page.png`–`04-lower.png`

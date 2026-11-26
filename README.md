@@ -6,13 +6,19 @@ An open agentic website that exposes physis-next structural discovery through th
 
 A public website that publishes its own agent network as JSON files and runs that network in the visitor's browser. Visitors chat with a Physis-powered assistant to:
 
-- **Explore structure** — read the scanned graph (entities, relations, coherence scores)
-- **Discover invariants** — find orphan entities, bidirectional relations (potential cycles), low-coherence files, unresolved references
+- **Explore structure** — read the observed graph (entities and the relations between them)
+- **Discover invariants** — find entities with no relations, pairs that reference each other in both directions, and the most-connected entities
 - **Validate modifications** — check whether a proposed change preserves structural invariants before making it
 
 ## Data source
 
-The graph data is a static export from `physis-next observe` (107 entities, 296 relations from the `physis-relate` scan-target fixture). No physis-next source was modified — this is a thin competition-specific adapter on top of physis-next's observation data.
+The graph data is a static export from a `physis-next observe` run over the `physis-relate` scan-target fixture: **107 entities** (11 files, 92 symbols, 4 doc sections) and **67 relations** (IMPORTS, CALLS, MAY_CALL, DEFINES) whose endpoints resolve to those entities. No physis-next source was modified — this is a thin competition-specific adapter on top of physis-next's observation data.
+
+Regenerate it from any observation log:
+
+```bash
+python3 scripts/export-graph.py <path>/.physis-next/observations.jsonl graph-data.js
+```
 
 ## Files (public agent artifacts per MVP spec)
 

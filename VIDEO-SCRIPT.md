@@ -1,68 +1,42 @@
-# Open Agentic Web — Video Script (Physis World Interface)
+# Open Agentic Web — video
 
-**Target:** <2 minutes (Devpost requirement)
-**Format:** Screen recording of browser + entrant voice explanation
-**Site:** http://127.0.0.1:8083/ (local) or GitHub Pages URL (deployed)
+**Recorded:** `demo.mp4`, 68.6 s, 1280×800, H.264, no narration.
 
----
+It is a real screen capture of the site running in Firefox on a virtual display:
+the observed graph table (107 entities, 67 relations), scrolling through the
+entity list, then the assistant mount and the About section. Nothing is
+mocked and no frame is synthetic.
 
-## 0:00–0:15 — Intro & Problem
+## What the video shows, in order
 
-**Screen:** Homepage of Physis World Interface (index.html)
+| Time | On screen |
+|---|---|
+| 0:00–0:12 | Page load: header, nav, "Observed by physis-next: 107 entities, 67 relations." |
+| 0:12–0:35 | The entity table: real labels, kinds, and relation counts from the observation log |
+| 0:35–0:50 | Scrolling through the rest of the entity list |
+| 0:50–1:08 | The Relations table, the assistant mount, and the About section |
 
-**Voice:** "AI agents working on codebases rebuild their structural understanding from scratch every session. They can't persist a graph of entities and relationships, discover invariants before changes, or validate that a modification preserves structure. Each agent re-derives the same relationships."
+## Re-record it
 
-**Visual:** Mouse hovers over the three Physis site action descriptions in the About section.
+```bash
+# 1. serve the site
+node skills/agentify-website/scripts/serve_site.mjs . --port 8096
 
----
+# 2. record (deliberately decoupled from the agent's shell, or the window dies)
+bash /tmp/record-agentic-web.sh
+```
 
-## 0:15–0:40 — The Site
+`record-agentic-web.sh` runs `ffmpeg -f x11grab` against `:99` with a fixed
+`-t` duration so the file always finalises, launches Firefox under `timeout`
+with a dedicated profile, and drives the page with `xdotool` page keys.
 
-**Screen:** Homepage, then click #graph section
+## Devpost requires narration
 
-**Voice:** "This is the Physis World Interface — an open agentic website for the Open Agentic Web Challenge. It publishes a physis-next observation graph as an agent network and runs it in your browser. No server, no signup — just static files."
+The rules say the video "should include the Entrant explaining the Project".
+This recording is silent. Either record a voiceover against it, or re-record
+with audio. The silent cut is still useful as the screen track.
 
-**Visual:** Show the graph table with 10 entities and their coherence scores.
+## Screenshots
 
----
-
-## 0:40–1:10 — The Assistant
-
-**Screen:** Click #assistant section, show the BYOK settings panel
-
-**Voice:** "The assistant runs in your browser. You bring your own LLM key — the site doesn't pay for model calls. It has three tools: read the graph state, discover invariants, and validate modifications."
-
-**Visual:** Show the assistant mount area and settings gear icon.
-
----
-
-## 1:10–1:40 — Demo: Discover Invariants
-
-**Screen:** Chat with assistant: "Discover invariants in this repository"
-
-**Voice:** "Ask it to discover invariants. It finds orphan entities, bidirectional relations, low-coherence files, and unresolved references — all from the physis-next observation data."
-
-**Visual:** Show the tool result in the chat.
-
----
-
-## 1:40–2:00 — Demo: Validate Modification
-
-**Screen:** Chat: "Validate renaming temporal.rs::is_valid_at to check_valid"
-
-**Voice:** "Ask it to validate a modification. It shows which entities are directly connected, warns about impact, and recommends re-observation after the change."
-
-**Visual:** Show the validation result with warnings and recommendation.
-
-**Ending:** "Physis World Interface — structural discovery, invariant preservation, and verifiable change in an open agentic website."
-
----
-
-## Screenshots needed (Devpost)
-
-- screenshots/01-home.png — homepage
-- screenshots/02-graph.png — graph section
-- screenshots/03-assistant.png — assistant section  
-- screenshots/04-about.png — about section
-
-All four captured and committed to the repo.
+`screenshots/01-page.png` through `04-lower.png` — captured from the same
+running site, not a mock.

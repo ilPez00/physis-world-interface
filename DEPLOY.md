@@ -17,5 +17,5 @@ Required headers for cross-origin agent artifacts (set by `serve_site.mjs` local
 
 - **Project URL:** `https://<user>.github.io/<repo>/`
 - **YouTube video:** <2 minutes, shows site running in browser + entrant explaining
-- **Screenshots:** `screenshots/01-home.png` through `04-about.png`
+- **Screenshots:** `screenshots/01-page.png` through `04-lower.png`
 - **Project description:** See `PROJECT-DESCRIPTION.md`

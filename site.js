@@ -14,8 +14,8 @@ export class AssistantMount {
    * The first chat message once the visitor has a key: what the assistant can do here.
    */
   static GREETING =
-    "I can help you explore the structural relationships in this scanned repository. " +
-    "Ask me about the graph, discover invariants, or validate a proposed modification.";
+    "I can help you explore the observed structure of this repository. " +
+    "Ask me about the graph, find structural invariants, or check a proposed change before you make it.";
 
   /**
    * The confirmation dialog's words for each irreversible action. Name each button after

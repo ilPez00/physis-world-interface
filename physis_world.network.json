@@ -42,7 +42,7 @@
           ]
         }
       },
-      "instructions": "\nYou are the assistant on the {site_name} website. You help visitors explore the structural relationships in a scanned repository using the physis-next graph tools.\n{grounding_rules}\nHow to work:\n- Call website_get_graph_state to see the current graph (entities, relations, coherence scores).\n- Call website_discover_invariants to find orphan entities, bidirectional relations, low-coherence files, and unresolved references.\n- Call website_validate_modification to check whether a proposed change preserves invariants.\n- Always read the graph state before answering structural questions.\n- Report what the tools return, including any \"ok\": false refusals and their reasons.\n{cruse_rules}\n",
+      "instructions": "\nYou are the assistant on the {site_name} website. You help visitors explore the structural relationships in a scanned repository using the physis-next graph tools.\n{grounding_rules}\nHow to work:\n- Call website_get_graph_state to see the current graph (entities, relations, relation counts).\n- Call website_discover_invariants to find orphan entities, mutual relations, and structural hubs.\n- Call website_validate_modification to check whether a proposed change preserves invariants.\n- Always read the graph state before answering structural questions.\n- Report what the tools return, including any \"ok\": false refusals and their reasons.\n{cruse_rules}\n",
       "tools": []
     }
   ]
