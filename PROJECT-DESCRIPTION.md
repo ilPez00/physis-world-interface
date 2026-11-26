@@ -1,0 +1,47 @@
+# Physis World Interface — Project Description (Devpost)
+
+## Summary
+
+Physis World Interface is an open agentic website built for the Open Agentic Web Challenge (Cognizant / Mozilla Otari / NANDA / AWS). It exposes physis-next structural discovery — observing a repository's structure, discovering invariants, and validating modifications — through a browser-based agent network that conforms to the Open Agentic Web MVP specification (Profile 0.3).
+
+## The problem
+
+AI agents working on codebases rebuild their structural understanding from scratch in every session. They cannot persist a graph of entities and relationships, discover invariants before making changes, or validate that a proposed modification preserves the structure. Each agent re-derives the same relationships, potentially contradicting previous work, with no shared evidence of what was verified.
+
+## The solution
+
+A public agentic website that publishes a physis-next observation graph as an agent network and runs it in the visitor's browser:
+
+1. **Observe structure** — the assistant reads the scanned graph: 107 entities (files, structs, functions, modules) and 296 relations (IMPORTS, CALLS, MAY_CALL, DEFINES) with coherence scores.
+2. **Discover invariants** — the assistant finds orphan entities, bidirectional relations (potential cycles), low-coherence files, and unresolved references.
+3. **Validate modifications** — before any change, the assistant checks which entities are directly connected, warns about impact, and recommends re-observation after modification.
+
+## How it works
+
+The site publishes three public artifacts per the MVP spec:
+- `agent-manifest.json` — identifies the network, its front agent, BYOK router, and peer policy
+- `physis_world.network.json` — the resolved agent network (JSON): one agent with instructions and tools
+- `links.json` — peer-network link map
+
+A browser runtime (`runtime/`, copied unchanged from the agentify-website skill) loads the manifest and network, runs the front agent in the visitor's browser, and exposes three Physis site actions:
+- `website_get_graph_state` — read the current graph
+- `website_discover_invariants` — analyze structural invariants
+- `website_validate_modification` — check a proposed change preserves invariants
+
+The visitor supplies their own LLM key (BYOK); the site does not pay for model calls. No physis-next source was modified — the graph data is a static export from `physis-next observe`.
+
+## Conformance
+
+All MVP interoperability checks are met:
+- Two-agent HOCON network and manifest published from a static web host ✅
+- Network runs in a browser with the published default router ✅
+- Internal agents call grounded capabilities (three Physis site actions) ✅
+- Data source is physis-next observation data (static export only) ✅
+- Public files served with CORS headers ✅
+
+## Demo
+
+- Live site: (GitHub Pages URL to be added)
+- Repository: (GitHub URL to be added)
+- Video: (YouTube URL to be added)
+- Screenshots: `screenshots/01-home.png`–`04-about.png`
