@@ -32,15 +32,23 @@ python3 scripts/export-graph.py <path>/.physis-next/observations.jsonl graph-dat
 | `bridge/action-bridge.html` | Bridge page for cross-site calls (shares no actions) |
 | `bridge/agent-manifest.json` | Bridge manifest |
 | `runtime/` | Browser runtime (nsdeploy-based, copied unchanged from agentify-website skill) |
-| `index.html` | Public page with graph view + assistant mount |
-| `site.js` | Assistant mount: boots runtime, confirmation dialogs, consent |
-| `site-actions.js` | Three Physis site actions: `get_graph_state`, `discover_invariants`, `validate_modification` |
-| `graph-data.js` | Static graph data export |
+| `index.html` | Public page: graph tables + assistant mount markup |
+| `render.js` | Renders the graph and relations tables from `graph-data.js` |
+| `script.js` | Page object: graph state, invariant discovery, modification check |
+| `site-actions.js` | Registers the three Physis site actions with the runtime |
+| `site.js` | Boots the runtime, confirmation dialog, consent handling |
+| `graph-data.js` | Static graph export (generated — do not hand-edit) |
+| `scripts/export-graph.py` | Regenerates `graph-data.js` from an observation log |
+| `data/observations.jsonl` | The physis-next observation log the export came from |
+| `physis_world.hocon` | Source of truth for the network; `build_network.mjs` compiles it |
+| `screenshots/` | Four captures of the running site |
+| `demo.mp4` | 68.6 s screen recording of the site |
 | `styles.css` | Site styling |
 
 ## Live site
 
 **https://ilpez00.github.io/physis-world-interface/** — deployed on GitHub Pages.
+See `DEPLOY.md` for the verified checks.
 
 ## Running locally
 
@@ -56,15 +64,19 @@ Or with any static file server:
 python3 -m http.server 8080
 ```
 
-## Devpost submission requirements met
+## Devpost submission requirements
 
-- [x] Publicly accessible agent website (static files, CORS-enabled)
-- [x] Public `.json` agent network description (`agent-manifest.json`, `physis_world.network.json`)
-- [x] Browser runtime runs the network (`runtime/`)
-- [x] User interface to interact (`index.html` + assistant)
-- [x] LLM/key configuration (BYOK via runtime settings panel)
-- [x] Screenshots (`screenshots/`)
-- [x] Demonstration video (to be recorded, <2 min, YouTube)
+| Requirement | State |
+|---|---|
+| Publicly accessible agent website | ✅ live on GitHub Pages, HTTPS |
+| Public `.json` agent network description | ✅ `agent-manifest.json`, `physis_world.network.json` |
+| Browser runtime runs the network | ✅ `runtime/`, verified booting in a browser |
+| User interface to interact | ✅ `index.html` + assistant mount |
+| LLM/key configuration (BYOK) | ✅ runtime settings panel |
+| Screenshots | ✅ four, from the running site |
+| Demonstration video, <2 min | ✅ `demo.mp4`, 68.6 s — **silent**, and not yet on YouTube |
+| Entrant explains the project | ⬜ needs narration |
+| Devpost entry | ⬜ not filed |
 
 ## Build
 

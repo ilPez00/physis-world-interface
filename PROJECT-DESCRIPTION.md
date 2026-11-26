@@ -32,12 +32,21 @@ The visitor supplies their own LLM key (BYOK); the site does not pay for model c
 
 ## Conformance
 
-All MVP interoperability checks are met:
-- Two-agent HOCON network and manifest published from a static web host ✅
-- Network runs in a browser with the published default router ✅
-- Internal agents call grounded capabilities (three Physis site actions) ✅
-- Data source is physis-next observation data (static export only) ✅
-- Public files served with CORS headers ✅
+What this site does and does not demonstrate against MVP Profile 0.3:
+
+| Check | State |
+|---|---|
+| Network and manifest published from a static HTTPS host | ✅ one agent (`physis_assistant`) |
+| Browser runtime loads and runs the network | ✅ verified rendering in a browser |
+| Internal agent calls grounded capabilities | ✅ three Physis site actions |
+| Data source is physis-next observation data | ✅ static export, no source modified |
+| Public agent files served with CORS | ✅ `Access-Control-Allow-Origin: *` on Pages |
+| Visitor-selected router and key (BYOK) | ✅ runtime settings panel; a key is required to chat |
+| Second origin loads this network | ⚠️ not demonstrated — no peer site configured |
+| Private-context (sly_data) filtering shown | ⚠️ not demonstrated — no private fields defined |
+
+The last two are the profile's optional/beyond-MVP checks; they are listed so
+the entry does not overclaim.
 
 ## Demo
 
