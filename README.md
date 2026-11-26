@@ -38,6 +38,10 @@ python3 scripts/export-graph.py <path>/.physis-next/observations.jsonl graph-dat
 | `graph-data.js` | Static graph data export |
 | `styles.css` | Site styling |
 
+## Live site
+
+**https://ilpez00.github.io/physis-world-interface/** — deployed on GitHub Pages.
+
 ## Running locally
 
 ```bash

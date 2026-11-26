@@ -41,7 +41,7 @@ All MVP interoperability checks are met:
 
 ## Demo
 
-- Live site: (GitHub Pages URL to be added)
-- Repository: (GitHub URL to be added)
+- Live site: **https://ilpez00.github.io/physis-world-interface/**
+- Repository: **https://github.com/ilPez00/physis-world-interface**
 - Video: (YouTube URL to be added)
 - Screenshots: `screenshots/01-page.png`–`04-lower.png`
